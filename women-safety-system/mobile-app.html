@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android App View | SafePulse Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .android-studio-bg {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #132f54 0%, #061326 65%, #030914 100%);
+      color: #f8fafc;
+      padding: 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .android-studio-grid {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .android-device-bezel {
+      width: 392px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #0f172a;
+      border-radius: 44px;
+      padding: 12px;
+      border: 3px solid #334155;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .android-screen {
+      background: #0b1f3a;
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 770px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .android-status-bar {
+      height: 30px;
+      background: #061326;
+      color: #e2e8f0;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .android-camera-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid #020617;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .android-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #f4f7fb;
+    }
+
+    .android-gesture-bar {
+      height: 20px;
+      background: #061326;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .android-gesture-pill {
+      width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .android-info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .screen-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .screen-jump-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .screen-jump-btn:hover,
+    .screen-jump-btn.active {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .android-studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .android-studio-bg {
+        padding: 0;
+      }
+      .android-device-bezel {
+        width: 100%;
+        border-radius: 0;
+        padding: 0;
+        border: none;
+      }
+      .android-screen {
+        height: 100vh;
+        border-radius: 0;
+      }
+      .android-info-panel {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="android-studio-bg">
+  <div class="android-studio-grid">
+    <!-- Realistic Interactive Android Device Shell -->
+    <div class="android-device-bezel">
+      <div class="android-screen">
+        <div class="android-status-bar">
+          <span id="androidClock">11:00</span>
+          <div class="android-camera-dot" title="Front Camera"></div>
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <i class="fa-solid fa-location-dot" style="color:#4ade80;"></i>
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-wifi"></i>
+            <i class="fa-solid fa-battery-full"></i>
+          </div>
+        </div>
+
+        <iframe
+          id="androidAppFrame"
+          class="android-iframe"
+          src="dashboard.html"
+          title="SafePulse Android App"
+          allow="geolocation; clipboard-write"
+        ></iframe>
+
+        <div class="android-gesture-bar">
+          <div class="android-gesture-pill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Controls & Real Android Install Guide -->
+    <div class="android-info-panel">
+      <div>
+        <span class="badge badge-red" style="margin-bottom:0.65rem;">
+          <i class="fa-brands fa-android"></i> ANDROID APP EXPERIENCE (PWA)
+        </span>
+        <h1 style="font-size:2rem; font-weight:800; line-height:1.2; margin-bottom:0.65rem;">
+          SafePulse Mobile App
+        </h1>
+        <p style="color:#cbd5e1; font-size:0.98rem;">
+          Interact directly with the live mobile Android app on the left—complete with real SQLite authentication,
+          floating SOS button, bottom-sheet modals, haptic alerts, live GPS map, Shake-to-SOS, siren, and fake call.
+        </p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:1.15rem;">
+        <div style="font-size:0.84rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#93c5fd; margin-bottom:0.75rem;">
+          Jump to App Screen
+        </div>
+        <div class="screen-jump-grid">
+          <button type="button" class="screen-jump-btn active" data-src="dashboard.html"><i class="fa-solid fa-house"></i> Home / SOS</button>
+          <button type="button" class="screen-jump-btn" data-src="tracking.html"><i class="fa-solid fa-map-location-dot"></i> Live GPS</button>
+          <button type="button" class="screen-jump-btn" data-src="contacts.html"><i class="fa-solid fa-address-book"></i> Contacts</button>
+          <button type="button" class="screen-jump-btn" data-src="alarm.html"><i class="fa-solid fa-bullhorn"></i> Alarm &amp; Call</button>
+          <button type="button" class="screen-jump-btn" data-src="guidance.html"><i class="fa-solid fa-book-medical"></i> Guidance</button>
+          <button type="button" class="screen-jump-btn" data-src="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:1.15rem;">
+        <div style="font-size:0.84rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#fca5a5; margin-bottom:0.55rem;">
+          Install on Real Android Phone or Laptop
+        </div>
+        <ul style="padding-left:1.15rem; color:#cbd5e1; font-size:0.88rem; display:grid; gap:0.4rem; margin-bottom:1rem;">
+          <li><strong>Android USB / Localhost:</strong> Connect phone via USB with USB Debugging and run <code>adb reverse tcp:3000 tcp:3000</code>, then open <code>http://localhost:3000</code> in Android Chrome &rarr; <strong>⋮ &rarr; Install app</strong>.</li>
+          <li><strong>Desktop App Window:</strong> Click <strong>Install App</strong> below (or Chrome's address-bar install icon) to install SafePulse as a standalone app.</li>
+          <li><strong>Demo Login:</strong> <code>demo@womensafety.edu</code> / <code>Safety@123</code></li>
+        </ul>
+
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <button type="button" id="studioInstallBtn" class="btn btn-danger">
+            <i class="fa-brands fa-android"></i> Install Standalone App
+          </button>
+          <a href="dashboard.html" class="btn btn-outline-light">
+            <i class="fa-solid fa-expand"></i> Open Fullscreen Web View
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const el = document.getElementById("androidClock");
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    const frame = document.getElementById("androidAppFrame");
+    const buttons = document.querySelectorAll(".screen-jump-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.src = btn.getAttribute("data-src");
+      });
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    let studioPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      studioPrompt = e;
+    });
+
+    document.getElementById("studioInstallBtn")?.addEventListener("click", async () => {
+      if (studioPrompt) {
+        studioPrompt.prompt();
+        await studioPrompt.userChoice;
+        studioPrompt = null;
+      } else {
+        alert("To install on Chrome/Edge: click the Install App icon in the browser address bar (top-right), or on Android Chrome tap ⋮ -> Install app.");
+      }
+    });
+  </script>
+</body>
+</html>

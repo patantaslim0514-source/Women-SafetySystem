@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Guidance | Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Women Safety Guidance &amp; Emergency Protocols</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+          <li><a href="tracking.html" class="nav-link"><i class="fa-solid fa-location-crosshairs"></i> GPS Tracking</a></li>
+          <li><a href="contacts.html" class="nav-link"><i class="fa-solid fa-address-book"></i> Emergency Contacts</a></li>
+          <li><a href="guidance.html" class="nav-link active"><i class="fa-solid fa-book-medical"></i> Safety Guidance</a></li>
+          <li><a href="alarm.html" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Alarm &amp; Alert</a></li>
+          <li><a href="dashboard.html#profileSection" class="nav-link"><i class="fa-solid fa-user-shield"></i> Profile</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div>
+        <h1><i class="fa-solid fa-book-medical" style="color:var(--red-500);"></i> Women Safety Guidance</h1>
+        <p>Essential precautions, response instructions, and protective awareness across 7 key safety categories.</p>
+      </div>
+      <a href="tel:112" class="btn btn-danger"><i class="fa-solid fa-phone-volume"></i> Emergency Call 112</a>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="filter-bar">
+        <div id="guidanceCategoryChips" class="chip-group">
+          <button type="button" class="chip active" data-category="All">All Categories</button>
+          <button type="button" class="chip" data-category="Personal Safety Tips">Personal Safety Tips</button>
+          <button type="button" class="chip" data-category="Traveling Alone Safety">Traveling Alone Safety</button>
+          <button type="button" class="chip" data-category="Public Transportation Safety">Public Transportation Safety</button>
+          <button type="button" class="chip" data-category="Emergency Situations">Emergency Situations</button>
+          <button type="button" class="chip" data-category="Online Safety">Online Safety</button>
+          <button type="button" class="chip" data-category="Self-Protection Awareness">Self-Protection Awareness</button>
+          <button type="button" class="chip" data-category="Emergency Contact Instructions">Emergency Contact Instructions</button>
+        </div>
+
+        <div class="input-wrapper" style="min-width:240px;">
+          <i class="fa-solid fa-magnifying-glass input-icon"></i>
+          <input type="search" id="guidanceSearchInput" class="form-control has-icon" placeholder="Search safety tips..." />
+        </div>
+      </div>
+
+      <div id="guidanceGrid" class="grid grid-3" style="margin-bottom:2rem;"></div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-phone-volume"></i> National Emergency Helplines</h2>
+        </div>
+        <div class="grid grid-3">
+          <a href="tel:112" class="history-item">
+            <div><strong style="color:var(--navy-900);">112 — National Emergency</strong><div style="font-size:0.82rem; color:var(--slate-600);">Police, Ambulance &amp; Fire</div></div>
+            <span class="btn btn-sm btn-danger">Call 112</span>
+          </a>
+          <a href="tel:1091" class="history-item">
+            <div><strong style="color:var(--navy-900);">1091 — Women Helpline</strong><div style="font-size:0.82rem; color:var(--slate-600);">24x7 Women Safety Desk</div></div>
+            <span class="btn btn-sm btn-danger">Call 1091</span>
+          </a>
+          <a href="tel:181" class="history-item">
+            <div><strong style="color:var(--navy-900);">181 — Women Support</strong><div style="font-size:0.82rem; color:var(--slate-600);">Crisis Support &amp; Rescue</div></div>
+            <span class="btn btn-sm btn-primary">Call 181</span>
+          </a>
+          <a href="tel:100" class="history-item">
+            <div><strong style="color:var(--navy-900);">100 — Police Control Room</strong><div style="font-size:0.82rem; color:var(--slate-600);">Immediate Police Response</div></div>
+            <span class="btn btn-sm btn-primary">Call 100</span>
+          </a>
+          <a href="tel:1930" class="history-item">
+            <div><strong style="color:var(--navy-900);">1930 — Cyber Crime Helpline</strong><div style="font-size:0.82rem; color:var(--slate-600);">Online Harassment &amp; Fraud</div></div>
+            <span class="btn btn-sm btn-outline">Call 1930</span>
+          </a>
+          <a href="tel:1098" class="history-item">
+            <div><strong style="color:var(--navy-900);">1098 — Childline Emergency</strong><div style="font-size:0.82rem; color:var(--slate-600);">Minors Distress Helpline</div></div>
+            <span class="btn btn-sm btn-outline">Call 1098</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Women Safety System</strong> • Safety Guidance</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tracking.html">GPS Tracking</a>
+        <a href="contacts.html">Emergency Contacts</a>
+        <a href="alarm.html">Alarm &amp; Alert</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/guidance.js"></script>
+</body>
+</html>

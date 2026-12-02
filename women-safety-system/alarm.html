@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alarm &amp; Alert | Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Standalone Audible Siren &amp; Fake-Call Deterrent Module</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+          <li><a href="tracking.html" class="nav-link"><i class="fa-solid fa-location-crosshairs"></i> GPS Tracking</a></li>
+          <li><a href="contacts.html" class="nav-link"><i class="fa-solid fa-address-book"></i> Emergency Contacts</a></li>
+          <li><a href="guidance.html" class="nav-link"><i class="fa-solid fa-book-medical"></i> Safety Guidance</a></li>
+          <li><a href="alarm.html" class="nav-link active"><i class="fa-solid fa-bullhorn"></i> Alarm &amp; Alert</a></li>
+          <li><a href="dashboard.html#profileSection" class="nav-link"><i class="fa-solid fa-user-shield"></i> Profile</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div>
+        <h1><i class="fa-solid fa-bullhorn" style="color:var(--red-500);"></i> Alarm &amp; Alert Module</h1>
+        <p>Activate a loud local warning siren or trigger a fake-call demonstration—independent of SOS notifications.</p>
+      </div>
+      <a href="dashboard.html" class="btn btn-outline-light"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Active Warning Message Banner -->
+      <div id="alarmWarningBanner" class="alarm-warning-active hidden" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size:2rem;"></i>
+        <div>
+          <h2 style="font-size:1.2rem; margin-bottom:0.2rem;">EMERGENCY WARNING ALARM ACTIVE!</h2>
+          <p style="font-size:0.93rem; opacity:0.95;">
+            Loud warning siren is playing to attract nearby attention and deter threats. Tap "Stop Alarm" when safe.
+          </p>
+        </div>
+      </div>
+
+      <div id="alarmAudioErrorBanner" class="alert-banner hidden" role="alert"></div>
+
+      <div class="grid grid-2" style="align-items:start;">
+        <!-- Loud Warning Alarm Controls -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-volume-high"></i> Loud Warning Alarm</h2>
+            <span id="alarmStatusBadge" class="badge badge-navy"><i class="fa-solid fa-volume-off"></i> Alarm Standby</span>
+          </div>
+
+          <p style="color:var(--slate-600); font-size:0.93rem; margin-bottom:1.25rem;">
+            Press <strong>Start Alarm</strong> to play a high-decibel dual-tone warning sound through your device speaker.
+            This does <strong>not</strong> send an SOS alert to the database or emergency contacts; use the Dashboard SOS button for that.
+          </p>
+
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <button type="button" id="startAlarmBtn" class="btn btn-danger btn-lg" style="flex:1; min-width:170px;">
+              <i class="fa-solid fa-bullhorn"></i> Start Alarm
+            </button>
+            <button type="button" id="stopAlarmBtn" class="btn btn-primary btn-lg" style="flex:1; min-width:170px;" disabled>
+              <i class="fa-solid fa-stop"></i> Stop Alarm
+            </button>
+          </div>
+
+          <div class="alert-banner info" style="margin-bottom:0;">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Ensure your device media volume is turned up. Browsers require a direct button tap to authorize audio playback.</span>
+          </div>
+        </section>
+
+        <!-- Fake-Call Demonstration Interface -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-phone"></i> Fake-Call Demonstration</h2>
+            <span class="badge badge-navy">Deterrent Tool</span>
+          </div>
+
+          <p style="color:var(--slate-600); font-size:0.93rem; margin-bottom:1.1rem;">
+            Simulate an incoming phone call to help exit uncomfortable situations calmly without escalating confrontation.
+          </p>
+
+          <form id="fakeCallForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fakeCallerName" class="form-label">Caller Display Name</label>
+                <input type="text" id="fakeCallerName" class="form-control" value="Mom" placeholder="e.g., Mom, Dad, Police" />
+              </div>
+
+              <div class="form-group">
+                <label for="fakeCallDelay" class="form-label">Trigger Delay</label>
+                <select id="fakeCallDelay" class="form-control">
+                  <option value="0">Immediately</option>
+                  <option value="5">In 5 seconds</option>
+                  <option value="10">In 10 seconds</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="triggerFakeCallBtn" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-phone-volume"></i> Start Fake Call Demo
+            </button>
+          </form>
+
+          <p id="fakeCallScheduleNote" style="font-size:0.85rem; color:var(--red-600); font-weight:600; margin-top:0.75rem;"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fake Incoming Call Overlay Modal -->
+  <div id="fakeCallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fakeCallDisplayCaller">
+    <div class="modal-card fake-call-screen" style="max-width:380px;">
+      <div class="fake-call-avatar"><i class="fa-solid fa-user"></i></div>
+      <h2 id="fakeCallDisplayCaller" style="font-size:1.6rem; margin-bottom:0.25rem;">Mom</h2>
+      <p id="fakeCallSubStatus" style="color:#cbd5e1; font-size:0.95rem; margin-bottom:2rem;">Incoming mobile call...</p>
+
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <button type="button" id="fakeCallAcceptBtn" class="btn btn-lg" style="background:#16a34a; color:#ffffff; border-radius:9999px;">
+          <i class="fa-solid fa-phone"></i> Accept
+        </button>
+        <button type="button" id="fakeCallDeclineBtn" class="btn btn-danger btn-lg" style="border-radius:9999px;">
+          <i class="fa-solid fa-phone-slash"></i> Decline
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Women Safety System</strong> • Alarm &amp; Alert Module</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tracking.html">GPS Tracking</a>
+        <a href="contacts.html">Emergency Contacts</a>
+        <a href="guidance.html">Safety Guidance</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/alarm.js"></script>
+</body>
+</html>

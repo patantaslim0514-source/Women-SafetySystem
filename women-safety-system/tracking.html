@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPS Tracking | Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Browser Geolocation API + Leaflet.js + OpenStreetMap</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+          <li><a href="tracking.html" class="nav-link active"><i class="fa-solid fa-location-crosshairs"></i> GPS Tracking</a></li>
+          <li><a href="contacts.html" class="nav-link"><i class="fa-solid fa-address-book"></i> Emergency Contacts</a></li>
+          <li><a href="guidance.html" class="nav-link"><i class="fa-solid fa-book-medical"></i> Safety Guidance</a></li>
+          <li><a href="alarm.html" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Alarm &amp; Alert</a></li>
+          <li><a href="dashboard.html#profileSection" class="nav-link"><i class="fa-solid fa-user-shield"></i> Profile</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div>
+        <h1><i class="fa-solid fa-location-crosshairs" style="color:var(--red-500);"></i> Live GPS Tracking</h1>
+        <p>Displays your actual browser GPS coordinates and movement updates on OpenStreetMap.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+        <span id="trackingStatusBadge" class="badge badge-navy"><i class="fa-solid fa-location-dot"></i> Standby</span>
+        <button type="button" id="sosTriggerBtn" class="btn btn-danger">
+          <i class="fa-solid fa-bell"></i> Trigger SOS
+        </button>
+        <a href="dashboard.html" class="btn btn-outline-light"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="card" style="margin-bottom:1.5rem;">
+        <div id="trackingErrorBanner" class="alert-banner hidden" role="alert"></div>
+
+        <div class="card-header">
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" id="refreshLocationBtn" class="btn btn-soft-navy">
+              <i class="fa-solid fa-rotate"></i> Refresh My Location
+            </button>
+            <button type="button" id="startLiveTrackingBtn" class="btn btn-primary">
+              <i class="fa-solid fa-play"></i> Start Live Tracking
+            </button>
+            <button type="button" id="stopLiveTrackingBtn" class="btn btn-danger" disabled>
+              <i class="fa-solid fa-stop"></i> Stop Live Tracking
+            </button>
+            <button type="button" id="saveLocationBtn" class="btn btn-soft-navy" disabled>
+              <i class="fa-solid fa-bookmark"></i> Save Snapshot
+            </button>
+            <button type="button" id="shareLocationBtn" class="btn btn-outline" disabled>
+              <i class="fa-solid fa-share-nodes"></i> Share Location Link
+            </button>
+            <button type="button" id="findPoliceBtn" class="btn btn-outline" disabled>
+              <i class="fa-solid fa-shield-halved"></i> Nearby Police
+            </button>
+            <button type="button" id="findHospitalBtn" class="btn btn-outline" disabled>
+              <i class="fa-solid fa-hospital"></i> Nearby Hospitals
+            </button>
+          </div>
+        </div>
+
+        <div id="trackingMap" class="map-container"></div>
+
+        <div class="telemetry-grid">
+          <div class="telemetry-item">
+            <span>Latitude</span>
+            <strong id="telLat">Waiting for GPS...</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Longitude</span>
+            <strong id="telLng">Waiting for GPS...</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Location Accuracy</span>
+            <strong id="telAcc">--</strong>
+          </div>
+          <div class="telemetry-item">
+            <span>Last Updated</span>
+            <strong id="telUpdated">--</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:0.85rem 1rem; background:var(--navy-50); border:1px solid var(--slate-200); border-radius:10px; font-size:0.88rem;" class="telemetry-item">
+          <span>Detected Street Address (OpenStreetMap)</span>
+          <strong id="telAddress" style="font-size:0.92rem;">Waiting for real GPS coordinates...</strong>
+        </div>
+      </section>
+
+      <!-- Database-backed GPS Snapshot History -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-route"></i> Saved GPS Location History</h2>
+          <span class="badge badge-navy">SQLite Log</span>
+        </div>
+        <div id="locationHistoryList" class="history-list">
+          <div class="empty-state">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <p>Loading saved GPS history...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Women Safety System</strong> • Live GPS Tracking (Leaflet &amp; OpenStreetMap)</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contacts.html">Emergency Contacts</a>
+        <a href="guidance.html">Safety Guidance</a>
+        <a href="alarm.html">Alarm &amp; Alert</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Express API + SQLite Secure Registration</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="login.html" class="nav-link"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+          <li><a href="register.html" class="nav-link active"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+          <li><a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions">
+          <a href="login.html" class="btn btn-sm btn-outline-light">Login</a>
+          <a href="register.html" class="btn btn-sm btn-danger">Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card wide">
+      <div class="auth-card-top">
+        <i class="fa-solid fa-user-shield"></i>
+        <h1>Create Your Safety Account</h1>
+        <p>Register to protect your safety profile, trusted contacts, and SOS alert history</p>
+      </div>
+
+      <div class="auth-body">
+        <div id="registerBanner" class="alert-banner hidden" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regName" class="form-label">Full Name <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="regName" class="form-control has-icon" placeholder="e.g., Priya Nair" required autocomplete="name" />
+              </div>
+              <span id="regNameError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" class="form-label">Email Address <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="regEmail" class="form-control has-icon" placeholder="priya@example.com" required autocomplete="email" />
+              </div>
+              <span id="regEmailError" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regMobile" class="form-label">Mobile Number <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="regMobile" class="form-control has-icon" placeholder="+91 9876543210" required autocomplete="tel" />
+              </div>
+              <span id="regMobileError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmergencyPhone" class="form-label">Emergency Contact Number <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-phone-volume input-icon"></i>
+                <input type="tel" id="regEmergencyPhone" class="form-control has-icon" placeholder="+91 9848011223" required />
+              </div>
+              <span id="regEmergencyError" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPassword" class="form-label">Password <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="regPassword" class="form-control has-icon has-toggle" placeholder="Min. 6 characters" required autocomplete="new-password" />
+                <button type="button" class="toggle-password" data-target="regPassword" aria-label="Toggle password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <div class="password-strength">
+                <div id="passwordStrengthBar" class="password-strength-bar"></div>
+              </div>
+              <small id="passwordStrengthLabel" style="font-size:0.75rem; display:block; margin-top:0.2rem;"></small>
+              <span id="regPasswordError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword" class="form-label">Confirm Password <span class="required-star">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="regConfirmPassword" class="form-control has-icon has-toggle" placeholder="Re-enter password" required autocomplete="new-password" />
+                <button type="button" class="toggle-password" data-target="regConfirmPassword" aria-label="Toggle confirm password">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <span id="regConfirmError" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex; align-items:flex-start; gap:0.55rem; font-size:0.85rem; color:var(--slate-700); cursor:pointer;">
+              <input type="checkbox" id="regTerms" style="margin-top:0.2rem; accent-color:var(--navy-900);" />
+              <span>I consent to storing my profile and emergency contact number in the secure database for emergency SOS response.</span>
+            </label>
+            <span id="regTermsError" class="field-error"></span>
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-danger btn-lg btn-block">
+            <i class="fa-solid fa-user-plus"></i> Register Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already registered? <a href="login.html">Login here</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Women Safety System</strong> • Community Service Project (CSE-AI)</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

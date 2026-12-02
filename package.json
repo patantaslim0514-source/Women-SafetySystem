@@ -1,0 +1,19 @@
+{
+  "name": "women-safety-system",
+  "version": "1.0.0",
+  "description": "GPS-Based Women Safety System with SOS Alert — Express Local Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/api.test.js",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "express": "^4.21.2"
+  }
+}

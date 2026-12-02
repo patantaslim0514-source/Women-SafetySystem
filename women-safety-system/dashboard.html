@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Authenticated Safety Command Center</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+          <li><a href="tracking.html" class="nav-link"><i class="fa-solid fa-location-crosshairs"></i> GPS Tracking</a></li>
+          <li><a href="contacts.html" class="nav-link"><i class="fa-solid fa-address-book"></i> Emergency Contacts</a></li>
+          <li><a href="guidance.html" class="nav-link"><i class="fa-solid fa-book-medical"></i> Safety Guidance</a></li>
+          <li><a href="alarm.html" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Alarm &amp; Alert</a></li>
+          <li><a href="#profileSection" class="nav-link"><i class="fa-solid fa-user-shield"></i> Profile</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div>
+        <h1>Welcome, <span id="dashboardWelcomeName">User</span></h1>
+        <p>Your personal safety command center — trigger SOS, inspect your live GPS map, or open any protection module.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="tel:112" class="btn btn-danger"><i class="fa-solid fa-phone-volume"></i> Emergency 112</a>
+        <button type="button" id="dashboardLogoutBtn" class="btn btn-outline-light">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Centered SOS Emergency Trigger + Embedded Live GPS Map -->
+      <div class="dashboard-hero-grid" style="margin-bottom:1.5rem;">
+        <section class="sos-panel" aria-label="SOS Emergency Center">
+          <span class="sos-panel-badge">
+            <i class="fa-solid fa-tower-broadcast" style="color:var(--red-500);"></i> Instant Real GPS + SQLite Persistence + Guardian Live Link
+          </span>
+
+          <div class="sos-stage">
+            <div class="sos-ring"></div>
+            <div class="sos-ring ring-2"></div>
+            <button type="button" id="sosTriggerBtn" class="sos-button" aria-label="Trigger SOS Emergency Alert">
+              <span class="sos-button-label">SOS</span>
+              <span class="sos-button-sub">Emergency</span>
+            </button>
+          </div>
+
+          <p>
+            Press the SOS button to confirm, capture your real browser GPS coordinates,
+            generate a live guardian tracking link, and dispatch emergency alerts.
+          </p>
+
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:0.85rem 1.15rem; width:100%; text-align:left;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+              <strong style="font-size:0.85rem; color:#e2e8f0;">Current Alert Status:</strong>
+              <span id="dashboardAlertStatusBadge" class="badge badge-green">Checking...</span>
+            </div>
+            <div id="dashboardAlertStatusText" style="font-size:0.86rem; color:#cbd5e1;">Loading alert status...</div>
+          </div>
+
+          <div class="android-quick-grid" aria-label="Quick Android Safety Shortcuts">
+            <button type="button" id="quickSirenBtn" class="android-quick-tile">
+              <i class="fa-solid fa-bullhorn"></i>
+              <span>Quick Siren</span>
+            </button>
+            <a href="alarm.html" class="android-quick-tile">
+              <i class="fa-solid fa-phone-volume"></i>
+              <span>Fake Call</span>
+            </a>
+            <button type="button" id="quickShareGpsBtn" class="android-quick-tile">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>Share GPS</span>
+            </button>
+            <button type="button" id="shakeSosToggleBtn" class="android-quick-tile">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span id="shakeSosLabel">Shake SOS: Off</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Embedded Live Safety Map Card -->
+        <section class="card" style="display:flex; flex-direction:column; padding:1.15rem;">
+          <div class="card-header" style="margin-bottom:0.75rem;">
+            <h2 class="card-title"><i class="fa-solid fa-map-location-dot"></i> Live Safety Map</h2>
+            <span id="dashboardMapBadge" class="badge badge-navy"><i class="fa-solid fa-spinner fa-spin"></i> Checking GPS...</span>
+          </div>
+          <div id="dashboardMiniMap" class="map-container" style="height:290px; min-height:260px; flex:1; border-radius:12px; overflow:hidden; border:1px solid var(--slate-200);"></div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-top:0.85rem;">
+            <button type="button" id="dashboardMapRefreshBtn" class="btn btn-sm btn-soft-navy">
+              <i class="fa-solid fa-location-crosshairs"></i> Locate Me Now
+            </button>
+            <a href="tracking.html" class="btn btn-sm btn-primary">
+              <i class="fa-solid fa-expand"></i> Full GPS &amp; Nearby Police/Hospitals
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Live Location Status, Contacts Summary & AI Safety Readiness -->
+      <div class="grid grid-3" style="margin-bottom:1.5rem;">
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-location-crosshairs"></i></div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <div class="stat-label">Current Location Status</div>
+              <button type="button" id="refreshLocationStatusBtn" class="btn btn-sm btn-soft-navy">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
+            <div id="statGpsStatus" class="stat-value">Checking...</div>
+            <div id="statGpsCoords" class="stat-sub">Waiting for browser location permission...</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-address-book"></i></div>
+          <div>
+            <div class="stat-label">Registered Trusted Contacts</div>
+            <div id="statContactsCount" class="stat-value">0</div>
+            <div id="statContactsSub" class="stat-sub">Loading contacts...</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <div class="stat-label">Safety Readiness Score</div>
+            <div id="statReadinessScore" class="stat-value">--%</div>
+            <div id="statReadinessTip" class="stat-sub">Evaluating safety setup...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Check-In Timer Card -->
+      <section class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-stopwatch"></i> Commute Safety Check-In Timer</h2>
+          <span id="checkInStatusBadge" class="badge badge-navy">Inactive</span>
+        </div>
+
+        <div id="checkInMissedBanner" class="alert-banner error hidden" role="alert">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.65rem;">
+            <span><strong>Check-In Overdue!</strong> You did not confirm arrival before your timer expired.</span>
+            <button type="button" id="checkInEscalateSosBtn" class="btn btn-sm btn-danger">
+              <i class="fa-solid fa-bell"></i> Trigger SOS Now
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="align-items:center;">
+          <form id="checkInForm" class="form-row" style="align-items:end; margin:0;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="checkInDestination" class="form-label">Destination / Trip Note</label>
+              <input type="text" id="checkInDestination" class="form-control" placeholder="e.g., Walking back to Hostel" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="checkInMinutes" class="form-label">Expected Arrival</label>
+              <select id="checkInMinutes" class="form-control">
+                <option value="1">1 minute (Quick Demo)</option>
+                <option value="10">10 minutes</option>
+                <option value="20" selected>20 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+              </select>
+            </div>
+            <button type="submit" id="checkInStartBtn" class="btn btn-primary" style="grid-column: 1 / -1;">
+              <i class="fa-solid fa-play"></i> Start Safety Check-In Timer
+            </button>
+          </form>
+
+          <div style="text-align:center; padding:0.75rem; background:var(--navy-50); border-radius:12px; border:1px solid var(--slate-200);" class="telemetry-item">
+            <span style="display:block; margin-bottom:0.25rem;">Remaining Check-In Time</span>
+            <div id="checkInCountdownDisplay" class="checkin-timer-display">00:00</div>
+            <div id="checkInActiveNote" style="font-size:0.82rem; color:var(--slate-600); margin:0.25rem 0 0.75rem;">
+              Start a timer when commuting alone.
+            </div>
+            <button type="button" id="checkInArrivedBtn" class="btn btn-sm btn-primary hidden">
+              <i class="fa-solid fa-shield-check"></i> I Arrived Safely
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Clickable Module Cards -->
+      <div class="grid grid-4" style="margin-bottom:1.75rem;">
+        <a href="tracking.html" class="action-card">
+          <div>
+            <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h2 style="font-size:1.08rem; color:var(--navy-900); margin-bottom:0.4rem;">GPS Tracking</h2>
+            <p style="font-size:0.88rem; color:var(--slate-600);">
+              View your live position on OpenStreetMap, save GPS snapshots, and find nearby Police &amp; Hospitals.
+            </p>
+          </div>
+          <span class="action-card-link">Open GPS Tracking <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <a href="contacts.html" class="action-card">
+          <div>
+            <div class="feature-icon red"><i class="fa-solid fa-users-gear"></i></div>
+            <h2 style="font-size:1.08rem; color:var(--navy-900); margin-bottom:0.4rem;">Emergency Contacts</h2>
+            <p style="font-size:0.88rem; color:var(--slate-600);">
+              Add, edit, or delete trusted contacts saved securely in the SQLite database for rapid emergency response.
+            </p>
+          </div>
+          <span class="action-card-link">Manage Contacts <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <a href="guidance.html" class="action-card">
+          <div>
+            <div class="feature-icon"><i class="fa-solid fa-book-medical"></i></div>
+            <h2 style="font-size:1.08rem; color:var(--navy-900); margin-bottom:0.4rem;">Safety Guidance</h2>
+            <p style="font-size:0.88rem; color:var(--slate-600);">
+              Explore personal safety, solo travel, public transit, online privacy, and self-protection tips.
+            </p>
+          </div>
+          <span class="action-card-link">Read Safety Guides <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <a href="alarm.html" class="action-card">
+          <div>
+            <div class="feature-icon red"><i class="fa-solid fa-bullhorn"></i></div>
+            <h2 style="font-size:1.08rem; color:var(--navy-900); margin-bottom:0.4rem;">Alarm &amp; Alert</h2>
+            <p style="font-size:0.88rem; color:var(--slate-600);">
+              Activate a loud warning siren or trigger a realistic fake-call demonstration to deter threats.
+            </p>
+          </div>
+          <span class="action-card-link">Open Alarm &amp; Alert <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      </div>
+
+      <!-- SOS History & Profile -->
+      <div class="grid grid-2" style="align-items:start;">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> SOS Alert History</h2>
+            <span class="badge badge-navy">Live DB</span>
+          </div>
+          <div id="sosHistoryList" class="history-list">
+            <div class="empty-state">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <p>Loading SOS history...</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="profileSection" class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-user-shield"></i> My Safety Profile</h2>
+            <span class="badge badge-navy">SQLite DB</span>
+          </div>
+
+          <div id="profileBanner" class="alert-banner hidden" role="alert"></div>
+
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label for="profName" class="form-label">Full Name <span class="required-star">*</span></label>
+              <input type="text" id="profName" class="form-control" required />
+              <span id="profNameError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="profEmail" class="form-label">Email Address</label>
+              <input type="email" id="profEmail" class="form-control" disabled style="background:var(--slate-100); color:var(--slate-600);" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profPhone" class="form-label">Mobile Number <span class="required-star">*</span></label>
+                <input type="tel" id="profPhone" class="form-control" required />
+                <span id="profPhoneError" class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="profEmergencyPhone" class="form-label">Primary Emergency Number</label>
+                <input type="tel" id="profEmergencyPhone" class="form-control" />
+                <span id="profEmergencyPhoneError" class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profBloodGroup" class="form-label">Blood Group</label>
+                <input type="text" id="profBloodGroup" class="form-control" placeholder="e.g., O+" maxlength="12" />
+              </div>
+
+              <div class="form-group">
+                <label for="profHomeAddress" class="form-label">Campus / Home Area</label>
+                <input type="text" id="profHomeAddress" class="form-control" placeholder="e.g., Hostel Block B" maxlength="240" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profMedicalNotes" class="form-label">Emergency Medical Notes</label>
+              <input type="text" id="profMedicalNotes" class="form-control" placeholder="e.g., Asthma inhaler, allergies" maxlength="300" />
+            </div>
+
+            <button type="submit" id="saveProfileBtn" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Women Safety System</strong> • Dashboard &amp; SOS Alert</span>
+      <div class="footer-links">
+        <a href="tracking.html">GPS Tracking</a>
+        <a href="contacts.html">Emergency Contacts</a>
+        <a href="guidance.html">Safety Guidance</a>
+        <a href="alarm.html">Alarm &amp; Alert</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

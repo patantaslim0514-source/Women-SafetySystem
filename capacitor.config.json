@@ -1,0 +1,8 @@
+{
+  "appId": "com.csp.womensafety",
+  "appName": "Women Safety System",
+  "webDir": "women-safety-system",
+  "server": {
+    "androidScheme": "https"
+  }
+}

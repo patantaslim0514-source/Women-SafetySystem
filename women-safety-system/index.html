@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Women Safety System | GPS-Based Safety &amp; SOS Alert</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Community Service Project • CSE (Artificial Intelligence)</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="login.html" class="nav-link"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+          <li><a href="register.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+          <li><a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions">
+          <a href="login.html" class="btn btn-sm btn-outline-light">Login</a>
+          <a href="register.html" class="btn btn-sm btn-danger">Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill">
+            <i class="fa-solid fa-shield-halved"></i> GPS-Based Women Safety System with SOS Alert
+          </span>
+          <h1>Your Safety, <span>Our Priority</span></h1>
+          <p>
+            Women deserve confidence and protection at every step—whether commuting late, traveling alone,
+            or navigating unfamiliar areas. Our platform combines real-time GPS tracking, instant SOS alerts,
+            trusted contact management, and personal safety guidance in one responsive web application.
+          </p>
+          <div class="hero-cta">
+            <a href="dashboard.html" class="btn btn-lg btn-danger" style="box-shadow: var(--shadow-red);">
+              <i class="fa-solid fa-bell"></i> SOS Emergency
+            </a>
+            <a href="login.html" class="btn btn-lg btn-light">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+            <a href="register.html" class="btn btn-lg btn-outline-light">
+              <i class="fa-solid fa-user-plus"></i> Register
+            </a>
+            <a href="mobile-app.html" class="btn btn-lg btn-outline-light" style="border-color:rgba(248,113,113,0.7); color:#fecaca;">
+              <i class="fa-brands fa-android"></i> Android App View
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/hero-shield.svg" alt="Women Safety System Shield Illustration" />
+        </div>
+      </div>
+    </section>
+
+    <section class="helpline-strip">
+      <div class="container">
+        <div class="helpline-badges">
+          <a href="tel:112" class="helpline-pill">
+            <div>
+              <div style="font-weight:700;">National Emergency</div>
+              <small style="color:#cbd5e1;">Police / Ambulance / Fire</small>
+            </div>
+            <span class="helpline-num">112</span>
+          </a>
+          <a href="tel:1091" class="helpline-pill">
+            <div>
+              <div style="font-weight:700;">Women Helpline</div>
+              <small style="color:#cbd5e1;">24x7 Safety Support</small>
+            </div>
+            <span class="helpline-num">1091</span>
+          </a>
+          <a href="tel:181" class="helpline-pill">
+            <div>
+              <div style="font-weight:700;">Women Distress Aid</div>
+              <small style="color:#cbd5e1;">Crisis Intervention</small>
+            </div>
+            <span class="helpline-num">181</span>
+          </a>
+          <a href="tel:1930" class="helpline-pill">
+            <div>
+              <div style="font-weight:700;">Cyber Crime</div>
+              <small style="color:#cbd5e1;">Online Safety Desk</small>
+            </div>
+            <span class="helpline-num">1930</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Core Safety Modules</span>
+          <h2>Complete Protection Built Around Real-Time Technology</h2>
+          <p>Explore the four pillars of the Women Safety System designed for speed, reliability, and ease of use.</p>
+        </div>
+
+        <div class="grid grid-4">
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+            <h3>GPS Tracking</h3>
+            <p>
+              Uses the browser Geolocation API and Leaflet.js with OpenStreetMap to display your exact
+              latitude, longitude, accuracy, and live movement updates on an interactive map.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon red"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <h3>Emergency Alerts</h3>
+            <p>
+              Confirms and captures real GPS coordinates, generates a Google Maps &amp; Live Guardian Tracker link,
+              records the SOS event in SQLite, and dispatches alerts securely.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-address-book"></i></div>
+            <h3>Trusted Contacts</h3>
+            <p>
+              Add, edit, and manage emergency contacts securely under your authenticated account
+              so family and friends can be reached without delay.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon red"><i class="fa-solid fa-book-medical"></i></div>
+            <h3>Safety Guidance</h3>
+            <p>
+              Access structured guidance covering solo travel, public transport, online privacy,
+              self-protection awareness, and emergency response protocols.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Quick Access</span>
+          <h2>Ready to Set Up Your Personal Safety Network?</h2>
+          <p>Register in under a minute to configure your emergency contact number and unlock your dashboard.</p>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+          <a href="register.html" class="btn btn-lg btn-danger"><i class="fa-solid fa-user-plus"></i> Register Now</a>
+          <a href="login.html" class="btn btn-lg btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard</a>
+          <a href="guidance.html" class="btn btn-lg btn-outline"><i class="fa-solid fa-book-open"></i> Read Safety Guidance</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Women Safety System</strong> — GPS-Based Women Safety System with SOS Alert<br />
+        <small>College Community Service Project • Department of CSE (Artificial Intelligence)</small>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="guidance.html">Safety Guidance</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

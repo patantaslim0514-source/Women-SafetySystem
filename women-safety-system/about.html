@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Project | Women Safety System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span id="modeStatusBadge" class="mode-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking backend status...</span>
+      <span>Community Service Project • B.Tech CSE (Artificial Intelligence)</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Women Safety System Logo" />
+        <span>Women <span class="brand-accent">Safety System</span></span>
+      </a>
+
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="navCollapse" class="nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="login.html" class="nav-link"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+          <li><a href="register.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+          <li><a href="about.html" class="nav-link active"><i class="fa-solid fa-circle-info"></i> About</a></li>
+        </ul>
+
+        <div id="navAuthArea" class="nav-actions">
+          <a href="login.html" class="btn btn-sm btn-outline-light">Login</a>
+          <a href="register.html" class="btn btn-sm btn-danger">Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div>
+        <span class="badge badge-red" style="margin-bottom:0.5rem;">Community Service Project (CSE - Artificial Intelligence)</span>
+        <h1><i class="fa-solid fa-graduation-cap" style="color:var(--red-500);"></i> GPS-Based Women Safety System with SOS Alert</h1>
+        <p>Academic &amp; Community Impact Documentation for Live Project Demonstration</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="dashboard.html" class="btn btn-danger"><i class="fa-solid fa-gauge-high"></i> Open Live Dashboard</a>
+        <a href="guidance.html" class="btn btn-outline-light"><i class="fa-solid fa-book-medical"></i> Safety Guidance</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Abstract & Problem Statement -->
+      <div class="grid grid-2" style="margin-bottom:1.5rem;">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-file-lines"></i> Project Abstract</h2>
+          </div>
+          <p style="color:var(--slate-700); margin-bottom:0.85rem;">
+            The <strong>GPS-Based Women Safety System with SOS Alert</strong> is a responsive, browser-accessible
+            personal safety web application designed to reduce emergency response delays during solo commutes,
+            late-hour travel, and distress situations.
+          </p>
+          <p style="color:var(--slate-700);">
+            Using HTML5, CSS3, modular ES6 JavaScript, Node.js + Express REST APIs, SQLite database persistence,
+            the Browser Geolocation API, and Leaflet.js with OpenStreetMap, the system provides verified real-time GPS tracking,
+            one-tap SOS confirmation and logging, live guardian share links, user-isolated emergency contact management,
+            commute check-in timers, safety guidance, and a standalone loud alarm / fake-call deterrent module.
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-triangle-exclamation"></i> Problem Statement</h2>
+          </div>
+          <p style="color:var(--slate-700); margin-bottom:0.85rem;">
+            During threatening situations, women often struggle to unlock devices, open maps, copy coordinates,
+            and manually dial multiple family members under panic—leading to critical delays in sharing exact whereabouts.
+          </p>
+          <p style="color:var(--slate-700);">
+            Existing solutions frequently require platform-specific native installs or expose insecure messaging logic.
+            There is a pressing need for a lightweight, cross-device web solution that captures real GPS coordinates,
+            guides users to nearby police/hospitals, and cleanly separates frontend tracking from secure backend SMS delivery.
+          </p>
+        </section>
+      </div>
+
+      <!-- Objectives & Technologies Used -->
+      <div class="grid grid-2" style="margin-bottom:1.5rem;">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-bullseye"></i> Project Objectives</h2>
+          </div>
+          <ul style="padding-left:1.25rem; color:var(--slate-700); display:grid; gap:0.55rem;">
+            <li>Provide secure user registration, login, and profile isolation using scrypt password hashing and HTTP-only session tokens.</li>
+            <li>Capture and visualize real browser GPS coordinates, accuracy, and live movement on OpenStreetMap.</li>
+            <li>Implement a confirmed SOS emergency workflow that generates Google Maps &amp; Live Guardian Tracker links, logs timestamped records in SQLite, and integrates with an optional Twilio SMS backend.</li>
+            <li>Enable full CRUD management of trusted emergency contacts per authenticated user.</li>
+            <li>Offer situational safety guidance, persistent commute check-in timers, safety readiness scoring, and a standalone loud siren / fake-call deterrent module.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-layer-group"></i> Technologies Used</h2>
+          </div>
+          <div class="grid grid-2" style="gap:0.75rem;">
+            <div class="telemetry-item"><span>Frontend Structure</span><strong>HTML5 &amp; Semantic UI</strong></div>
+            <div class="telemetry-item"><span>Styling &amp; Responsive UX</span><strong>CSS3 (Light &amp; Night Mode)</strong></div>
+            <div class="telemetry-item"><span>Client Architecture</span><strong>Modular ES6 JavaScript</strong></div>
+            <div class="telemetry-item"><span>Backend Server</span><strong>Node.js + Express REST API</strong></div>
+            <div class="telemetry-item"><span>Database &amp; Security</span><strong>SQLite + Scrypt + HTTP-only Sessions</strong></div>
+            <div class="telemetry-item"><span>Mapping &amp; Location</span><strong>Leaflet.js + OSM + Geolocation</strong></div>
+            <div class="telemetry-item"><span>Audio Deterrent</span><strong>Browser Web Audio API</strong></div>
+            <div class="telemetry-item"><span>SMS / Live Guardian</span><strong>Twilio Gateway + Live Share Link</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- System Modules -->
+      <section class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-cubes"></i> System Modules</h2>
+          <span class="badge badge-navy">6 Core Modules</span>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="telemetry-item">
+            <span>Module 01</span>
+            <strong>Authentication &amp; User Profile</strong>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:0.35rem;">
+              Validated registration &amp; login, route protection for dashboard/tracking/contacts, and user-scoped SQLite profiles.
+            </p>
+          </div>
+          <div class="telemetry-item">
+            <span>Module 02</span>
+            <strong>Dashboard &amp; Check-In Timer</strong>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:0.35rem;">
+              Central red SOS trigger, embedded Live Safety Map, safety readiness score, alert status tracker, and persistent commute check-in countdown.
+            </p>
+          </div>
+          <div class="telemetry-item">
+            <span>Module 03</span>
+            <strong>GPS Tracking &amp; Nearby Finder</strong>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:0.35rem;">
+              Real Geolocation <code>watchPosition()</code> tracking, OpenStreetMap markers, street address lookup, SQLite GPS snapshots, and nearby Police/Hospital markers.
+            </p>
+          </div>
+          <div class="telemetry-item">
+            <span>Module 04</span>
+            <strong>Emergency Contacts CRUD</strong>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:0.35rem;">
+              Add, search, edit, call, WhatsApp, and delete (with confirmation) trusted contacts isolated under each user's SQLite account.
+            </p>
+          </div>
+          <div class="telemetry-item">
+            <span>Module 05</span>
+            <strong>SOS Emergency Workflow</strong>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:0.35rem;">
+              Confirmation prompt, duplicate cooldown guard, Google Maps &amp; Live Guardian Tracker links, SQLite logging, honest SMS status, and accidental-alert cancel.
+            </p>
+          </div>
+          <div class="telemetry-item">
+            <span>Module 06</span>
+            <strong>Safety Guidance &amp; Alarm</strong>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:0.35rem;">
+              7 categorized safety guides, verified national helplines, standalone Web Audio siren, and interactive Fake-Call demonstration.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits, Future Scope & Demo Guide -->
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-seedling"></i> Community Benefits &amp; Future Scope</h2>
+          </div>
+          <h3 style="font-size:0.96rem; color:var(--navy-900); margin-bottom:0.45rem;">Community Benefits</h3>
+          <ul style="padding-left:1.25rem; color:var(--slate-700); display:grid; gap:0.4rem; margin-bottom:1rem;">
+            <li>Zero installation barrier—works instantly across mobile phones, tablets, and laptops.</li>
+            <li>Improves student and commuter confidence with transparent GPS sharing and nearby police/hospital discovery.</li>
+            <li>Educates users on digital privacy, legal rights, and emergency helpline numbers.</li>
+          </ul>
+          <h3 style="font-size:0.96rem; color:var(--navy-900); margin-bottom:0.45rem;">Future CSE-AI Scope</h3>
+          <ul style="padding-left:1.25rem; color:var(--slate-700); display:grid; gap:0.4rem;">
+            <li><strong>ML Route Anomaly Detection:</strong> Automatically flag unexpected route deviations or prolonged stationary stops.</li>
+            <li><strong>Voice-Activated Distress Detection:</strong> Hands-free keyword spotting for emergency activation.</li>
+            <li><strong>Safe-Zone Risk Heatmaps:</strong> Crowd-sourced lighting and incident scoring overlaid on OpenStreetMap routes.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-chalkboard-user"></i> Presentation Demo Walkthrough</h2>
+            <span class="badge badge-red">Viva / Review Guide</span>
+          </div>
+          <ol style="padding-left:1.25rem; color:var(--slate-700); display:grid; gap:0.65rem;">
+            <li><strong>Start at Home (<code>index.html</code>):</strong> Show "Your Safety, Our Priority", helpline strip, and toggle Night Safety Mode in the navbar.</li>
+            <li><strong>Register / Login:</strong> Create an account (with Emergency Contact Number) or sign in to reach the protected Dashboard.</li>
+            <li><strong>Dashboard Overview:</strong> Point out the Welcome name, AI Safety Readiness score, Commute Check-In Timer, and central red SOS button.</li>
+            <li><strong>GPS Tracking &amp; Contacts:</strong> Open <em>GPS Tracking</em> to show real coordinates, street address, and Nearby Police/Hospitals; open <em>Emergency Contacts</em> to add/edit/delete a contact.</li>
+            <li><strong>SOS &amp; Alarm Separation:</strong> Trigger SOS (showing confirmation, Google Maps link, and Cancel Accidental Alert), then open <em>Alarm &amp; Alert</em> to demo the loud siren and Fake-Call screen.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Women Safety System</strong> • Community Service Project (CSE - Artificial Intelligence)</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tracking.html">GPS Tracking</a>
+        <a href="guidance.html">Safety Guidance</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

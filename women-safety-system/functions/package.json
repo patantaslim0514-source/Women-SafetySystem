@@ -1,0 +1,13 @@
+{
+  "name": "women-safety-system-functions",
+  "description": "Secure Firebase Cloud Functions backend for Twilio SOS SMS delivery",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.5.0",
+    "firebase-functions": "^6.0.1",
+    "twilio": "^5.3.0"
+  }
+}
