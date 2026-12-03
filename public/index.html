@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Samsthiti — Women Safety Android App</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="android-mode">
+  <!-- Desktop Preview Toolbar (hidden on mobile screens) -->
+  <div class="preview-toolbar">
+    <div class="preview-title">
+      <span class="android-badge">Android App UI</span>
+      <span>Samsthiti — Women Safety System</span>
+    </div>
+    <div class="preview-actions">
+      <button type="button" id="installPwaBtn" class="btn btn-primary btn-sm hidden">Install Android PWA</button>
+      <button type="button" id="toggleLayoutModeBtn" class="btn btn-outline btn-sm">Switch to Wide View</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Android Status Bar (visible in phone frame) -->
+    <div class="android-statusbar" aria-hidden="true">
+      <span id="androidClock">09:30</span>
+      <div class="android-notch"></div>
+      <span class="android-signals">5G • GPS • 100%</span>
+    </div>
+
+    <!-- STARTING LOGIN & LANGUAGE SELECTION SCREEN -->
+    <section id="authScreen" class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="brand-shield" style="width: 54px; height: 54px; border-radius: 16px;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <circle cx="12" cy="10" r="2.2" />
+              <path d="M8.5 16.5c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7" />
+            </svg>
+          </div>
+          <h2 data-i18n="loginWelcome">Welcome to Samsthiti</h2>
+          <p class="muted" data-i18n="loginSubtitle">Sign in with email &amp; password and choose your preferred language.</p>
+        </div>
+
+        <!-- Language Selector on Login -->
+        <div class="form-group">
+          <label for="loginLanguageSelect" data-i18n="languageLabel">Select App Language</label>
+          <div class="lang-pills" id="loginLangPills">
+            <button type="button" class="lang-pill active" data-lang="en">English</button>
+            <button type="button" class="lang-pill" data-lang="te">తెలుగు</button>
+            <button type="button" class="lang-pill" data-lang="hi">हिन्दी</button>
+          </div>
+        </div>
+
+        <!-- Sign In / Create Account Switcher -->
+        <div class="auth-mode-tabs">
+          <button type="button" id="authTabSignIn" class="auth-mode-btn active" data-i18n="tabSignIn">Sign In</button>
+          <button type="button" id="authTabRegister" class="auth-mode-btn" data-i18n="tabCreateAccount">Create Account</button>
+        </div>
+
+        <form id="authForm" class="stack-form">
+          <div id="authRegisterFields" class="stack-form hidden">
+            <div class="form-group">
+              <label for="authName" data-i18n="fullNameLabel">Full Name</label>
+              <input type="text" id="authName" data-i18n-placeholder="fullNamePlaceholder" placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label for="authPhone" data-i18n="phoneOptionalLabel">Phone Number (Optional)</label>
+              <input type="tel" id="authPhone" placeholder="+91 9876543210" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="authEmail" data-i18n="emailLabel">Email Address</label>
+            <input type="email" id="authEmail" required data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword" data-i18n="passwordLabel">Password</label>
+            <input type="password" id="authPassword" required minlength="4" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter password (min 4 characters)" />
+          </div>
+
+          <p id="authErrorText" class="auth-error hidden"></p>
+
+          <button type="submit" id="authSubmitBtn" class="btn btn-danger btn-lg" style="width: 100%;" data-i18n="loginBtn">
+            Sign In &amp; Continue
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN APP SHELL (Shown after Login) -->
+    <div id="mainAppContainer" class="main-app-container hidden">
+      <!-- Top Material App Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <circle cx="12" cy="10" r="2.2" />
+              <path d="M8.5 16.5c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7" />
+            </svg>
+          </div>
+          <div>
+            <h1 data-i18n="appTitle">Samsthiti</h1>
+            <p class="subtitle" data-i18n="appSubtitle">Women Safety &amp; SOS</p>
+          </div>
+        </div>
+
+        <div class="status-pills">
+          <span id="gpsStatusBadge" class="pill pill-muted">GPS: Standby</span>
+          <span id="sosStatusBadge" class="pill pill-safe">Safe</span>
+          <button type="button" class="icon-profile-btn" data-nav="profile" title="Profile &amp; Registration" aria-label="Profile &amp; Registration">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- Wide-Mode Sidebar Navigation -->
+        <nav class="sidebar" aria-label="Main Navigation">
+          <button type="button" class="nav-item active" data-nav="sos">
+            <span class="nav-dot sos-dot"></span> <span data-i18n="navSos">SOS</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="tracking">
+            <span class="nav-dot"></span> <span data-i18n="navGps">GPS</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="contacts">
+            <span class="nav-dot"></span> <span data-i18n="navContacts">Contacts</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="guidance">
+            <span class="nav-dot"></span> <span data-i18n="navGuide">Guide</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="awareness">
+            <span class="nav-dot"></span> <span data-i18n="navTips">Tips</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="alarm">
+            <span class="nav-dot"></span> <span data-i18n="navAlarm">Alarm</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="profile">
+            <span class="nav-dot"></span> <span data-i18n="navProfile">Profile</span>
+          </button>
+        </nav>
+
+        <!-- Main App Body -->
+        <main class="main-content">
+          <!-- Active SOS Banner -->
+          <section id="activeSosBanner" class="active-sos-banner hidden" aria-live="assertive">
+            <div class="banner-header">
+              <div>
+                <span class="badge-danger" data-i18n="activeSosBadge">ACTIVE SOS ALERT</span>
+                <h2 id="activeSosTitle">Emergency Alert Dispatched</h2>
+                <p id="activeSosMeta"></p>
+              </div>
+              <button type="button" id="resolveSosBtn" class="btn btn-light btn-sm" data-i18n="markSafeBtn">Mark Safe</button>
+            </div>
+            <div id="activeSosDispatch" class="dispatch-grid"></div>
+          </section>
+
+          <!-- TAB 1: SOS EMERGENCY -->
+          <section id="tab-sos" class="tab-panel active">
+            <div class="grid-2">
+              <div class="card sos-hero-card">
+                <div class="card-head">
+                  <h2 data-i18n="sosHeading">One-Touch SOS</h2>
+                  <span id="contactCountPill" class="pill pill-muted">0 trusted contacts</span>
+                </div>
+                <p class="muted" data-i18n="sosDesc">
+                  Tap SOS to trigger alarm, share live location, and call trusted contacts. Tap again to stop alarm.
+                </p>
+
+                <div class="sos-button-wrap">
+                  <button type="button" id="sosMainBtn" class="sos-button" aria-label="Trigger SOS Emergency Alert">
+                    <span class="sos-ring"></span>
+                    <span class="sos-label" data-i18n="sosLabel">SOS</span>
+                    <span class="sos-sub" data-i18n="sosSub">SEND ALERT</span>
+                  </button>
+                </div>
+
+                <div id="sosCountdownBox" class="countdown-box hidden">
+                  <p>Sending SOS in <strong id="sosCountdownValue">3</strong>s...</p>
+                  <button type="button" id="cancelSosCountdownBtn" class="btn btn-outline btn-sm" data-i18n="cancelBtn">Cancel</button>
+                </div>
+
+                <div class="form-group">
+                  <label for="sosCustomMessage" data-i18n="sosNoteLabel">Emergency Note (Optional)</label>
+                  <input type="text" id="sosCustomMessage" data-i18n-placeholder="sosNotePlaceholder" placeholder="e.g., Need help near main bus stop" maxlength="200" />
+                </div>
+
+                <div class="quick-actions-row">
+                  <button type="button" id="quickShareLocationBtn" class="action-tile tile-blue">
+                    <span>📍</span>
+                    <strong data-i18n="quickShareGps">Share GPS</strong>
+                  </button>
+                  <button type="button" id="quickSirenBtn" class="action-tile tile-amber">
+                    <span>🚨</span>
+                    <strong data-i18n="quickAlarm">Loud Alarm</strong>
+                  </button>
+                  <button type="button" id="quickFakeCallBtn" class="action-tile tile-slate">
+                    <span>📞</span>
+                    <strong data-i18n="quickFakeCall">Fake Call</strong>
+                  </button>
+                  <button type="button" class="action-tile tile-emerald" data-nav="guidance">
+                    <span>🛡️</span>
+                    <strong data-i18n="quickGuidance">Guidance</strong>
+                  </button>
+                </div>
+
+                <button type="button" id="quickVoiceGuideBtn" class="btn btn-primary mt-sm" style="width: 100%;" data-i18n="quickVoiceBtn">
+                  🎙️ Voice Safety Guidance (Speak Situation)
+                </button>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="liveLocLogTitle">Live Location &amp; Alert Log</h2>
+                  <button type="button" class="btn btn-outline btn-sm" data-nav="tracking" data-i18n="mapBtn">Map</button>
+                </div>
+
+                <div id="sosLocationPreview" class="location-box">
+                  <p class="muted">No GPS fix captured yet.</p>
+                  <button type="button" id="captureGpsNowBtn" class="btn btn-secondary btn-sm" data-i18n="getGpsBtn">Get Current GPS</button>
+                </div>
+
+                <h3 class="section-subhead" data-i18n="recentAlertsTitle">Recent SOS Alerts</h3>
+                <div id="alertHistoryList" class="stack-list">
+                  <p class="muted" data-i18n="noAlertsMsg">No SOS alerts triggered yet.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: GPS TRACKING -->
+          <section id="tab-tracking" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="gpsTitle">Real-Time GPS</h2>
+                  <div class="btn-row">
+                    <button type="button" id="toggleTrackingBtn" class="btn btn-primary btn-sm">Start Tracking</button>
+                    <button type="button" id="simulateGpsBtn" class="btn btn-outline btn-sm">Simulate GPS</button>
+                  </div>
+                </div>
+
+                <div class="map-container">
+                  <canvas id="gpsMapCanvas" width="600" height="320" aria-label="Live GPS Coordinate Radar Map"></canvas>
+                  <div class="map-overlay-info" id="mapOverlayCoords">Waiting for GPS signal...</div>
+                </div>
+
+                <div class="coords-grid">
+                  <div class="stat-tile">
+                    <span class="stat-label" data-i18n="latLabel">Latitude</span>
+                    <strong id="latVal">--</strong>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label" data-i18n="lngLabel">Longitude</span>
+                    <strong id="lngVal">--</strong>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label" data-i18n="sourceLabel">Source</span>
+                    <strong id="accVal">--</strong>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label" data-i18n="updatedLabel">Updated</span>
+                    <strong id="timeVal">--</strong>
+                  </div>
+                </div>
+
+                <div class="btn-row mt-sm">
+                  <a id="openGoogleMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm disabled" data-i18n="googleMaps">Google Maps</a>
+                  <button type="button" id="refreshGpsBtn" class="btn btn-secondary btn-sm" data-i18n="captureFix">Capture Fix</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="liveShareTitle">Live Share Link</h2>
+                  <button type="button" id="regenTokenBtn" class="btn btn-outline btn-sm" data-i18n="newLink">New Link</button>
+                </div>
+                <p class="muted" data-i18n="liveShareDesc">
+                  Share with trusted contacts so they can follow your live coordinates and SOS status.
+                </p>
+
+                <div class="share-box">
+                  <input type="text" id="shareLinkInput" readonly aria-label="Shareable Live Tracking URL" />
+                  <button type="button" id="copyShareLinkBtn" class="btn btn-primary btn-sm" data-i18n="copyBtn">Copy</button>
+                  <a id="openSharePageBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="viewBtn">View</a>
+                </div>
+
+                <h3 class="section-subhead" data-i18n="gpsTrailTitle">GPS Trail</h3>
+                <div id="locationHistoryList" class="stack-list">
+                  <p class="muted">No location points recorded yet.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: EMERGENCY CONTACTS -->
+          <section id="tab-contacts" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 id="contactFormTitle" data-i18n="addContactTitle">Add Trusted Contact</h2>
+                </div>
+                <form id="contactForm" class="stack-form">
+                  <input type="hidden" id="contactEditId" />
+                  <div class="form-group">
+                    <label for="contactName" data-i18n="contactNameLabel">Full Name *</label>
+                    <input type="text" id="contactName" required placeholder="e.g., Parent / Guardian / Friend" />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="contactPhone" data-i18n="contactPhoneLabel">Phone Number *</label>
+                      <input type="tel" id="contactPhone" required placeholder="e.g., +91 9876543210" />
+                    </div>
+                    <div class="form-group">
+                      <label for="contactRelation" data-i18n="contactRelationLabel">Relationship</label>
+                      <input type="text" id="contactRelation" placeholder="e.g., Mother, Sister, Friend" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contactEmail" data-i18n="contactEmailLabel">Email (Optional)</label>
+                    <input type="email" id="contactEmail" placeholder="name@example.com" />
+                  </div>
+                  <div class="checkbox-row">
+                    <label><input type="checkbox" id="contactNotifyOnSos" checked /> <span data-i18n="notifySosCheck">Notify on SOS</span></label>
+                    <label><input type="checkbox" id="contactIsPrimary" /> <span data-i18n="primaryCheck">Primary Contact</span></label>
+                  </div>
+                  <div class="btn-row">
+                    <button type="submit" class="btn btn-primary" id="saveContactBtn" data-i18n="saveContactBtn">Save Contact</button>
+                    <button type="button" class="btn btn-outline hidden" id="cancelContactEditBtn" data-i18n="cancelBtn">Cancel</button>
+                  </div>
+                </form>
+
+                <h3 class="section-subhead" data-i18n="savedContactsTitle">Trusted Contacts</h3>
+                <div id="contactsList" class="stack-list">
+                  <p class="muted" data-i18n="noContactsMsg">No trusted contacts added yet.</p>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 data-i18n="helplinesTitle">24x7 Helplines</h2>
+                <p class="muted" data-i18n="helplinesDesc">One-tap emergency services dialing.</p>
+                <div id="helplinesList" class="helpline-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: SAFETY GUIDANCE -->
+          <section id="tab-guidance" class="tab-panel">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="guidanceTitle">Safety Guidance</h2>
+                  <p class="muted" data-i18n="guidanceDesc">Step-by-step instructions for urgent situations.</p>
+                </div>
+                <button type="button" id="guidanceTriggerSosBtn" class="btn btn-danger btn-sm">SOS</button>
+              </div>
+
+              <div class="voice-guide-box">
+                <div class="card-head">
+                  <div>
+                    <h3 data-i18n="voiceCardTitle">🎙️ Voice Keyword Guidance</h3>
+                    <p class="muted" style="margin: 0;" data-i18n="voiceCardDesc">Speak or tap a situation below to hear matching safety steps aloud.</p>
+                  </div>
+                </div>
+                <div class="btn-row mt-sm">
+                  <button type="button" id="voiceListenBtn" class="btn btn-primary btn-sm" data-i18n="voiceListenBtn">🎙️ Listen Voice</button>
+                  <button type="button" id="voiceSpeakBtn" class="btn btn-secondary btn-sm" data-i18n="voiceSpeakBtn">🔊 Speak Guidance</button>
+                  <button type="button" id="voiceStopBtn" class="btn btn-outline btn-sm" data-i18n="voiceStopBtn">🔇 Stop Voice</button>
+                </div>
+                <div id="voiceMicMeterWrap" class="mic-meter-wrap hidden" aria-hidden="true">
+                  <div id="voiceMicMeterBar" class="mic-meter-bar"></div>
+                </div>
+                <div class="share-box mt-sm">
+                  <input type="text" id="voiceKeywordInput" data-i18n-placeholder="voiceInputPlaceholder" placeholder="Or type keywords (e.g., following me, cab, help)" />
+                  <button type="button" id="voiceMatchInputBtn" class="btn btn-outline btn-sm" data-i18n="voiceGoBtn">Speak</button>
+                </div>
+                <p id="voiceStatusText" class="voice-status muted" data-i18n="voiceReady">Voice guidance ready.</p>
+              </div>
+
+              <div id="guidanceSelector" class="situation-tabs"></div>
+              <div id="guidanceDetail" class="guidance-detail"></div>
+            </div>
+          </section>
+
+          <!-- TAB 5: WOMEN SAFETY AWARENESS -->
+          <section id="tab-awareness" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <h2 data-i18n="tipsTitle">Safety Tips &amp; Practices</h2>
+                <p class="muted" data-i18n="tipsDesc">Self-protection awareness and safe-travel habits.</p>
+                <div id="awarenessTipsList" class="stack-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="readinessTitle">Readiness Checklist</h2>
+                  <span id="readinessScorePill" class="pill pill-safe">0% Ready</span>
+                </div>
+                <div class="progress-bar-wrap" aria-hidden="true">
+                  <div id="readinessProgressBar" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+                <div id="preparednessList" class="checklist-stack"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 6: ALARM & FAKE CALL -->
+          <section id="tab-alarm" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <h2 data-i18n="alarmTitle">Loud Panic Alarm</h2>
+                <p class="muted" data-i18n="alarmDesc">
+                  High-volume alternating siren to deter threats and attract nearby help.
+                </p>
+                <div class="alarm-box">
+                  <button type="button" id="alarmToggleBtn" class="btn btn-danger btn-lg" data-i18n="startAlarmBtn">Start Loud Alarm</button>
+                  <label class="mt-sm inline-check">
+                    <input type="checkbox" id="alarmStrobeCheck" /> <span data-i18n="strobeCheck">Flash alert screen with siren</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 data-i18n="fakeCallTitle">Fake Incoming Call</h2>
+                <p class="muted" data-i18n="fakeCallDesc">
+                  Simulate an incoming call to exit uncomfortable situations safely.
+                </p>
+                <div class="stack-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="fakeCallerName" data-i18n="callerNameLabel">Caller Name</label>
+                      <input type="text" id="fakeCallerName" value="Dad" maxlength="40" />
+                    </div>
+                    <div class="form-group">
+                      <label for="fakeCallerLabel" data-i18n="callerSubLabel">Caller Label</label>
+                      <input type="text" id="fakeCallerLabel" value="Mobile • Trusted" maxlength="40" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="fakeCallDelay" data-i18n="ringDelayLabel">Ring Delay</label>
+                    <select id="fakeCallDelay">
+                      <option value="0">Ring Immediately</option>
+                      <option value="5" selected>5 Seconds</option>
+                      <option value="10">10 Seconds</option>
+                      <option value="30">30 Seconds</option>
+                    </select>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" id="scheduleFakeCallBtn" class="btn btn-primary" data-i18n="startFakeCallBtn">Start Fake Call</button>
+                    <button type="button" id="cancelFakeCallScheduleBtn" class="btn btn-outline hidden" data-i18n="cancelBtn">Cancel</button>
+                  </div>
+                  <p id="fakeCallTimerStatus" class="muted"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 7: USER REGISTRATION & PROFILE -->
+          <section id="tab-profile" class="tab-panel">
+            <div class="card narrow-card">
+              <div class="card-head">
+                <h2 data-i18n="profileTitle">Registration &amp; Profile</h2>
+                <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" data-i18n="logoutBtn">Logout</button>
+              </div>
+              <p class="muted" data-i18n="profileDesc">
+                Your emergency info is shared on your live tracker during an SOS alert.
+              </p>
+
+              <div class="form-group" style="margin-bottom: 0.85rem;">
+                <label for="profileLanguageSelect" data-i18n="languageLabel">Select App Language</label>
+                <select id="profileLanguageSelect">
+                  <option value="en">English</option>
+                  <option value="te">తెలుగు (Telugu)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                </select>
+              </div>
+
+              <form id="profileForm" class="stack-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profileName" data-i18n="fullNameLabel">Full Name *</label>
+                    <input type="text" id="profileName" required placeholder="Enter your name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profilePhone" data-i18n="contactPhoneLabel">Phone Number *</label>
+                    <input type="tel" id="profilePhone" required placeholder="Enter your phone number" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profileBloodGroup" data-i18n="bloodGroupLabel">Blood Group</label>
+                    <input type="text" id="profileBloodGroup" placeholder="e.g., O+, A+, B-" maxlength="12" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profileSosDelay" data-i18n="sosDelayLabel">SOS Countdown</label>
+                    <select id="profileSosDelay">
+                      <option value="0">Instant (0s)</option>
+                      <option value="3">3 Seconds</option>
+                      <option value="5">5 Seconds</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profileSafeAddress" data-i18n="safeAddressLabel">Home / Safe Address</label>
+                  <input type="text" id="profileSafeAddress" placeholder="Primary safe destination address" maxlength="240" />
+                </div>
+                <div class="form-group">
+                  <label for="profileMedicalNotes" data-i18n="medicalNotesLabel">Medical / Allergy Notes</label>
+                  <textarea id="profileMedicalNotes" rows="3" placeholder="Allergies or responder notes" maxlength="240"></textarea>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary" data-i18n="saveProfileBtn">Save Profile</button>
+                  <span id="profileSavedMsg" class="save-msg hidden">Profile saved!</span>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Android Material Bottom Navigation Bar -->
+      <nav class="mobile-nav" aria-label="Android Bottom Navigation">
+        <button type="button" class="mnav-item active" data-nav="sos">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4m0 4h.01" />
+          </svg>
+          <span data-i18n="navSos">SOS</span>
+        </button>
+        <button type="button" class="mnav-item" data-nav="tracking">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span data-i18n="navGps">GPS</span>
+        </button>
+        <button type="button" class="mnav-item" data-nav="contacts">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          </svg>
+          <span data-i18n="navContacts">Contacts</span>
+        </button>
+        <button type="button" class="mnav-item" data-nav="guidance">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span data-i18n="navGuide">Guide</span>
+        </button>
+        <button type="button" class="mnav-item" data-nav="awareness">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+          </svg>
+          <span data-i18n="navTips">Tips</span>
+        </button>
+        <button type="button" class="mnav-item" data-nav="alarm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span data-i18n="navAlarm">Alarm</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Android Gesture Pill -->
+    <div class="android-gesture-bar" aria-hidden="true">
+      <div class="gesture-pill"></div>
+    </div>
+  </div>
+
+  <!-- Fake Call Full-Screen Overlay -->
+  <div id="fakeCallOverlay" class="fake-call-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="fcCallerName">
+    <div class="fake-call-card">
+      <div class="fc-top">
+        <span id="fcCallState" class="fc-badge">Incoming Call...</span>
+        <div class="fc-avatar" aria-hidden="true">📞</div>
+        <h2 id="fcCallerName">Dad</h2>
+        <p id="fcCallerSub">Mobile • Trusted</p>
+        <p id="fcCallTimer" class="fc-timer hidden">00:00</p>
+      </div>
+      <div class="fc-actions">
+        <button type="button" id="fcDeclineBtn" class="fc-btn fc-decline">Decline</button>
+        <button type="button" id="fcAcceptBtn" class="fc-btn fc-accept">Answer</button>
+        <button type="button" id="fcEndBtn" class="fc-btn fc-decline hidden">End Call</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Samsthiti — Women Safety System",
+  "short_name": "Samsthiti",
+  "description": "GPS-Based Women Safety System with SOS Alert, Live Location Sharing, Safety Guidance, Awareness Tips, Loud Alarm, and Fake Call.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#dc2626",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

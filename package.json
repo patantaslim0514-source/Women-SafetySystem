@@ -1,0 +1,20 @@
+{
+  "name": "gps-women-safety-system",
+  "version": "1.0.0",
+  "description": "GPS-Based Women Safety System with SOS Alert, Real-Time Location Sharing, Situation-Based Safety Guidance, Awareness Tips, Loud Alarm, and Fake-Call Support.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "women-safety",
+    "gps-tracking",
+    "sos-alert",
+    "emergency-response",
+    "real-time-location",
+    "safety-guidance",
+    "safety-awareness"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Location &amp; SOS Tracker — Samsthiti</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <div>
+          <h1>Samsthiti Live Tracker</h1>
+          <p class="subtitle">Authorized Emergency Contact View</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="trackStatusPill" class="pill pill-muted">Connecting...</span>
+        <a href="/" class="btn btn-outline btn-sm">Open App</a>
+      </div>
+    </header>
+
+    <main class="main-content" style="max-width: 960px;">
+      <section id="trackSosBanner" class="active-sos-banner hidden">
+        <div class="banner-header">
+          <div>
+            <span class="badge-danger">SOS EMERGENCY ACTIVE</span>
+            <h2 id="trackSosHeadline">Emergency Alert Triggered</h2>
+            <p id="trackSosMessage"></p>
+          </div>
+        </div>
+      </section>
+
+      <div id="trackErrorCard" class="card hidden">
+        <h2>Tracking Link Unavailable</h2>
+        <p class="muted" id="trackErrorMsg">Invalid or expired tracking token.</p>
+      </div>
+
+      <div id="trackContentGrid" class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="trackedUserTitle">Live GPS Position</h2>
+            <span id="trackRefreshInfo" class="pill pill-active">Auto-refresh: 3s</span>
+          </div>
+          <div class="map-container">
+            <canvas id="trackMapCanvas" width="600" height="340"></canvas>
+            <div class="map-overlay-info" id="trackOverlayCoords">Waiting for coordinates...</div>
+          </div>
+          <div class="coords-grid">
+            <div class="stat-tile">
+              <span class="stat-label">Latitude</span>
+              <strong id="tLat">--</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Longitude</span>
+              <strong id="tLng">--</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Source / Accuracy</span>
+              <strong id="tSource">--</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Last Update</span>
+              <strong id="tTime">--</strong>
+            </div>
+          </div>
+          <div class="btn-row mt-sm">
+            <a id="trackOpenMapsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm disabled">Open in Google Maps</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Responder Info &amp; Recent Trail</h2>
+          <div id="responderMedicalInfo" class="location-box" style="margin-bottom: 1rem;">
+            <p class="muted">Loading profile details...</p>
+          </div>
+          <h3 class="section-subhead">Location Trail</h3>
+          <div id="trackHistoryList" class="stack-list">
+            <p class="muted">No GPS history recorded yet.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/map.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>
