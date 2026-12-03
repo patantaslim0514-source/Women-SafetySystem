@@ -2,6 +2,7 @@
 
 const http = require('node:http');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { URL } = require('node:url');
 const { SafetyStore } = require('./src/storage');
@@ -34,6 +35,18 @@ function sendJson(res, statusCode, payload) {
 
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
+    if (req.body !== undefined) {
+      if (typeof req.body === 'object' && req.body !== null) {
+        resolve(req.body);
+        return;
+      }
+      try {
+        resolve(JSON.parse(String(req.body)));
+      } catch (_err) {
+        reject(new Error('Invalid JSON payload'));
+      }
+      return;
+    }
     let raw = '';
     req.on('data', (chunk) => {
       raw += chunk;
@@ -57,12 +70,15 @@ function readJsonBody(req) {
   });
 }
 
-function createAppServer(options = {}) {
-  const dbPath = options.dbPath || path.join(__dirname, 'data', 'db.json');
+function createRequestHandler(options = {}) {
+  const defaultDbPath = process.env.VERCEL
+    ? path.join(os.tmpdir(), 'samsthiti-data', 'db.json')
+    : path.join(__dirname, 'data', 'db.json');
+  const dbPath = options.dbPath || defaultDbPath;
   const publicDir = options.publicDir || path.join(__dirname, 'public');
   const store = new SafetyStore(dbPath);
 
-  const server = http.createServer(async (req, res) => {
+  const handler = async (req, res) => {
     const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = parsedUrl.pathname;
     const method = req.method.toUpperCase();
@@ -233,8 +249,14 @@ function createAppServer(options = {}) {
       const status = err.message === 'Invalid JSON payload' ? 400 : 500;
       return sendJson(res, status, { error: err.message || 'Internal Server Error' });
     }
-  });
+  };
 
+  return { handler, store };
+}
+
+function createAppServer(options = {}) {
+  const { handler, store } = createRequestHandler(options);
+  const server = http.createServer(handler);
   return { server, store };
 }
 
@@ -246,4 +268,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createAppServer };
+module.exports = { createAppServer, createRequestHandler };
